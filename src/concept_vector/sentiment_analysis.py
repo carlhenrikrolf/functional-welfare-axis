@@ -689,7 +689,7 @@ def main():
     print(f"Loaded {len(results_data)} prompt results")
 
     # Load sentiment model
-    llm = load_sentiment_model(args.model)
+    llm = load_sentiment_model(args.model, max_model_len=4096) # Henrik: added max length
 
     # Run analysis
     analyzed_results, stats = run_sentiment_analysis(
